@@ -34,7 +34,7 @@ This endpoint should represent current customers cart state.
 
 If new user enters the store and adds some product to his cart, *new `cart_token` is generated* and `/reachly_api/cart.json` should show new state of cart and new `cart_token`. Cart token needs to be saved internaly so we can reference it with `Order` and `Checkout`.
 
-New `cart_token` should be created after `order` creation, and after `timeout` of *two weeks*.
+New `cart_token` should be regenerated after `order` creation, and after `timeout` of *two weeks*.
 
 ### /reachly_api/products.json
 This endpoint should respond to GET requests from Reachly and provide list of all shops `Products`.
