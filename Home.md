@@ -67,9 +67,8 @@ Reachly API endpoints uses custom HTTP authorization schema using HMAC ([borrowe
 ```
 Authorization = APP_ID + ":" + Signature;
 
-Signature = Base64( HMAC-SHA1( YourSecretAccessKeyID, UTF-8-Encoding-Of( StringToSign ) ) );
+Signature = Base64( HMAC-SHA256( YourSecretAccessKeyID, UTF-8-Encoding-Of( request-content ) ) );
 
-StringToSign = MD5-of-request-content;
 ```
 
 ### Authorization header format
