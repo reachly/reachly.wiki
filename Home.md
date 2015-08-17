@@ -137,22 +137,15 @@ Each Request is wrapped in Webhook data.
 Extension should add following javascript to main template `head` or `body` elements.  It should be included in all pages.
 
 ```javascript
+<script>
 (function(r,e,a,c,h,_,l,y){
 r[a]=r[a]||function(){(r[a].q=r[a].q||[]).push(arguments);}
 ;r[a].t=1*new Date();r[a].k=_;l=e.createElement(c);
 l.async=1;l.src=h;y=e.getElementsByTagName(c)[0];
 y.parentNode.insertBefore(l,y);
 })(window,document,'Reachly','script',
-'//b.reach.ly/t.js','{{ APP_ID }}');
-```
-
-Following function needs to be called on each page
-```javascript
-Reachly({
-    page: {
-        pageType: 'home'
-    }
-});
+'//s.reach.ly/j.js','<?php parse_url(Mage::getBaseUrl(), PHP_URL_HOST); ?>');
+</script>
 ```
 
 `pageType` says what type of page is currently showing for customer.
